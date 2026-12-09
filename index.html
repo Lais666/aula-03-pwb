@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 03 — HTTP de verdade | Programação Web Back-end</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="deck/comum.css?v=1">
+<style>
+  .m-get{--c:#128A4A} .m-post{--c:#C26A00} .m-put{--c:#0A8A94} .m-patch{--c:#6B4FD8} .m-delete{--c:#D7141D} .m-options{--c:#6B6F76}
+  .tagm { display:inline-block; padding:4px 12px; border-radius:8px; background:var(--c); color:#fff; font:800 22px var(--mono) }
+
+  /* HTTP definição */
+  #http .foto { left:96px; top:290px; width:760px; height:520px }
+  #http .lado { left:910px; top:290px; width:594px; display:grid; gap:16px }
+
+  /* Anatomia */
+  #anatomia .carta { left:96px; top:280px; width:900px; background:#1E1F22; border-radius:20px; padding:34px 40px; box-sizing:border-box; font:500 27px/1.75 var(--mono); color:#E8E8E8; box-shadow:var(--sombra) }
+  .parte { all:unset; cursor:pointer; display:block; border-radius:8px; padding:0 10px; margin:0 -10px; border:2px dashed transparent; transition:.25s }
+  .parte:hover, .parte.on { border-color:#FFB4B7; background:rgba(215,20,29,.18) }
+  #anatomia .k { color:#FF8A8F } #anatomia .h { color:#8FD3FF } #anatomia .s { color:#9FE3A8 }
+  #anatomia .info { left:1040px; top:280px; width:464px; min-height:320px; background:var(--branco); border-radius:22px; padding:30px; box-sizing:border-box; box-shadow:var(--sombra) }
+  #anatomia .info h3 { font:400 46px/1 var(--tit); text-transform:uppercase; margin:0 0 14px; color:var(--acento) }
+  #anatomia .info p { font:500 25px/1.45 var(--txt); margin:0 }
+  #anatomia .dica3 { left:1040px; top:640px; width:464px; font:700 22px var(--mono); color:var(--cinza) }
+
+  /* Métodos */
+  #metodos .grade3 { left:96px; top:290px; width:1408px; gap:20px }
+  #metodos .card { border-top:10px solid var(--c); }
+  #metodos .card .tagm { font-size:30px; margin-bottom:10px }
+  #metodos .card h3 { font-size:28px; margin:8px 0 }
+  #metodos .card p { font-size:22px }
+
+  /* Jogo do método */
+  #jogo .cena { left:96px; top:290px; width:1408px; height:200px; background:var(--branco); border-radius:26px; box-shadow:var(--sombra); display:flex; align-items:center; gap:30px; padding:0 44px; box-sizing:border-box }
+  #jogo .cena .emo { font-size:96px }
+  #jogo .cena p { font:800 42px/1.2 var(--txt); margin:0 }
+  #jogo .botoes { left:96px; top:530px; width:1408px; display:grid; grid-template-columns:repeat(5,1fr); gap:18px }
+  .bm { all:unset; cursor:pointer; text-align:center; padding:28px 0; border-radius:18px; background:var(--c); color:#fff; font:800 34px var(--mono); transition:transform .2s var(--mola); box-shadow:0 14px 28px -18px var(--c) }
+  .bm:hover { transform:translateY(-6px) }
+  .bm.x { animation:treme .45s; opacity:.5 }
+  #jogo .fb { left:96px; top:680px; width:1408px; font:600 28px/1.4 var(--txt); min-height:80px }
+  #jogo .placar { left:96px; top:800px; font:700 26px var(--mono); color:var(--tinta2) }
+
+  /* Query x Body */
+  #params .url { left:96px; top:290px; width:1408px; height:96px; border-radius:48px; background:var(--branco); box-shadow:var(--sombra); display:flex; align-items:center; padding:0 40px; font:700 34px var(--mono); box-sizing:border-box; overflow:hidden; white-space:nowrap }
+  #params .url .q { color:var(--acento) }
+  #params .filtros { left:96px; top:420px; width:660px; }
+  #params .filtros h3, #params .corpo h3 { font:400 40px var(--tit); text-transform:uppercase; margin:0 0 14px }
+  .tg { all:unset; cursor:pointer; display:inline-block; margin:0 10px 12px 0; padding:14px 20px; border-radius:14px; border:3px solid var(--linha); background:var(--branco); font:700 24px var(--txt); transition:.2s }
+  .tg.on { border-color:var(--acento); background:var(--acento2) }
+  #params .filtros p, #params .corpo p { font:500 23px/1.4 var(--txt); color:var(--cinza); margin:10px 0 0 }
+  #params .corpo { left:820px; top:420px; width:684px }
+  #params .corpo pre { margin:0; background:#1E1F22; color:#9FE3A8; border-radius:18px; padding:24px 30px; font:600 26px/1.5 var(--mono) }
+
+  /* Cabeçalhos */
+  #cabecalhos .foto { left:1100px; top:290px; width:404px; height:303px }
+  #cabecalhos .lista2 { left:96px; top:290px; width:960px; display:grid; grid-template-columns:1fr 1fr; gap:14px }
+  #cabecalhos .hd { background:var(--branco); border-radius:16px; padding:16px 20px; box-shadow:var(--sombra) }
+  #cabecalhos .hd code { display:block; font:800 23px var(--mono); color:var(--teal) }
+  #cabecalhos .hd span { font:500 20px/1.3 var(--txt); color:var(--tinta2) }
+  #cabecalhos .nota { left:1100px; top:630px; width:404px; font:600 22px/1.4 var(--txt); color:var(--cinza) }
+
+  /* Media types */
+  #media .grade4 { left:96px; top:300px; width:1408px }
+  #media .card code { display:block; font:700 20px var(--mono); color:var(--acento); margin-top:6px }
+  #media .vnd { left:96px; top:700px; width:1408px }
+
+  /* Status */
+  #status .cols { left:96px; top:290px; width:1408px; display:grid; grid-template-columns:repeat(5,1fr); gap:16px }
+  #status .col { border-radius:22px; padding:26px 22px; color:#fff; min-height:480px; box-sizing:border-box; background:var(--c) }
+  #status .col > b { display:block; font:400 76px/1 var(--tit) } #status .col p b { font:800 24px var(--mono) }
+  #status .col h3 { font:800 26px var(--txt); margin:8px 0 14px }
+  #status .col p { font:500 21px/1.3 var(--txt); margin:0 0 10px; opacity:.95 }
+  #status .col .emo { font-size:52px; float:right }
+
+  /* Roleta */
+  #roleta .disco { left:120px; top:280px; width:540px; height:540px; border-radius:50%; background:conic-gradient(#1BB7E6 0 20%, #128A4A 0 40%, #C26A00 0 60%, #D7141D 0 80%, #6B4FD8 0); box-shadow:var(--sombra); transition:transform 2.4s cubic-bezier(.17,.89,.25,1) }
+  #roleta .miolo { left:300px; top:460px; width:180px; height:180px; border-radius:50%; background:var(--branco); display:grid; place-items:center; font:400 54px var(--tit); box-shadow:var(--sombra) }
+  #roleta .seta { left:370px; top:250px; width:0; height:0; border-left:22px solid transparent; border-right:22px solid transparent; border-top:44px solid var(--tinta) }
+  #roleta .res { left:760px; top:290px; width:744px; min-height:330px; background:var(--branco); border-radius:26px; padding:36px; box-sizing:border-box; box-shadow:var(--sombra) }
+  #roleta .res .cod2 { font:400 150px/1 var(--tit); color:var(--acento) }
+  #roleta .res h3 { font:800 36px var(--txt); margin:10px 0 }
+  #roleta .res p { font:500 26px/1.4 var(--txt); margin:0; color:var(--tinta2) }
+  #roleta .acoes { left:760px; top:670px }
+
+  /* Simulador ao vivo */
+  #simulador .barra { left:96px; top:290px; width:1408px; display:flex; gap:16px; align-items:center }
+  #simulador .barra .tagm { font-size:30px; padding:18px 22px; border-radius:14px }
+  #simulador .barra .campo { flex:1; height:76px; border-radius:16px; background:var(--branco); box-shadow:var(--sombra); display:flex; align-items:center; padding:0 26px; font:600 26px var(--mono); }
+  #simulador .barra input { all:unset; width:170px; border-bottom:3px solid var(--acento); color:var(--acento); font:800 28px var(--mono); text-align:center }
+  #simulador .resp { left:96px; top:400px; width:1408px; height:420px; background:#1E1F22; border-radius:20px; padding:26px 34px; box-sizing:border-box; font:500 24px/1.55 var(--mono); color:#E8E8E8; overflow:hidden; white-space:pre }
+  #simulador .resp .st { color:#9FE3A8; font-weight:800 } #simulador .resp .er { color:#FF8A8F; font-weight:800 }
+  #simulador .resp .h { color:#8FD3FF }
+  #simulador .exemplos { left:96px; top:840px; font:600 20px var(--txt); color:var(--cinza) }
+
+  /* Prática */
+  #pratica .foto { left:1100px; top:290px; width:404px; height:303px }
+  #pratica .passos { left:96px; top:270px; width:960px; display:grid; gap:12px } #pratica .passos .item { padding:12px 20px } #pratica .passos .item .bola { width:50px; height:50px; font-size:24px }
+  #pratica .apis { left:1100px; top:610px; width:404px; box-sizing:border-box; display:grid; gap:10px }
+  #pratica .apis div { box-sizing:border-box; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; background:var(--branco); border-radius:14px; padding:12px 16px; font:600 18px/1.3 var(--mono); box-shadow:var(--sombra) }
+  #pratica .apis b { font:800 20px var(--txt); display:block }
+</style>
+</head>
+<body data-titulo="Programação Web Back-end · Aula 03" data-tema="papel">
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="bg-img" src="img/capa.png" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 03 · PROGRAMAÇÃO WEB BACK-END</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>O CORREIO</span><span class="en destaque" style="--d:380">DA WEB</span></h1>
+    <p class="sub en" style="--d:600"><b>HTTP</b>: métodos, cabeçalhos e códigos de status.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; prof.ª Lais Ribeiro Sinatra · DEV CODE</div>
+  </section>
+
+  <section class="slide quizslide" id="revisao" data-nome="Revisão">
+    <span class="qtag en">// LEMBRA DA AULA 02?</span>
+    <div class="qpergunta en" style="--d:100">Em <span class="destaque">127.0.0.1:5000</span>,<br>o que é o 5000?</div>
+    <div class="quiz en" style="--d:250" data-certa="2" data-explica="#rvE">
+      <button class="op"><span class="l">A</span>A senha do servidor</button>
+      <button class="op"><span class="l">B</span>A versão do Python</button>
+      <button class="op"><span class="l">C</span>A porta</button>
+    </div>
+    <div class="explica" id="rvE">Isso! E hoje vamos ver <b>como as mensagens</b> chegam até essa porta. 📬</div>
+  </section>
+
+  <section class="slide" id="roteiro" data-nome="Roteiro">
+    <header class="cab"><span class="cod">// 03 · roteiro</span><h2 class="tit enx">O plano de hoje</h2></header>
+    <div class="grade4" style="left:96px;top:320px;width:1408px">
+      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="conversa"></div><h3>A carta HTTP</h3><p>Do que uma requisição é feita.</p></div>
+      <div class="card canto pop" style="--d:250"><div class="icw" data-ic="caneta"></div><h3>Métodos</h3><p>GET, POST, PUT, PATCH, DELETE.</p></div>
+      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="selo"></div><h3>Status</h3><p>200, 404, 500… o carimbo.</p></div>
+      <div class="card canto pop" style="--d:550"><div class="icw" data-ic="nuvem"></div><h3>API real</h3><p>Testar no DEV CODE.</p></div>
+    </div>
+    <div class="chip en" style="position:absolute;left:96px;top:760px;--d:700">🎮 jogo do método · roleta de status · API ao vivo</div>
+  </section>
+
+  <section class="slide" id="http" data-nome="O que é HTTP">
+    <header class="cab"><span class="cod">// 04 · definição</span><h2 class="tit enx">HTTP = o idioma combinado</h2></header>
+    <figure class="foto zoom" style="margin:0"><img src="img/agencia.png" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">todo mundo segue as mesmas regras</span></figure>
+    <div class="lado">
+      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">📜</div><div><b>Protocolo</b><span>Um combinado de regras. Como o formato de uma carta: remetente, endereço, conteúdo.</span></div></div>
+      <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">🔁</div><div><b>Pergunta → resposta</b><span>O cliente manda uma <b>requisição</b>, o servidor devolve uma <b>resposta</b>.</span></div></div>
+      <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">🔒</div><div><b>HTTPS</b><span>O mesmo HTTP, mas com a carta <b>lacrada</b> (criptografada). O cadeado do navegador!</span></div></div>
+    </div>
+  </section>
+
+  <section class="slide" id="anatomia" data-nome="Anatomia da requisição">
+    <header class="cab"><span class="cod">// 05 · anatomia</span><h2 class="tit enx">Abrindo a carta</h2></header>
+    <div class="carta en" data-sem-clique style="--d:150">
+      <button class="parte" data-i="0"><span class="k">GET</span> /produtos?cor=azul <span class="h">HTTP/1.1</span></button>
+      <button class="parte" data-i="1"><span class="h">Host:</span> loja.com.br<br><span class="h">Accept:</span> application/json<br><span class="h">Authorization:</span> Bearer abc123</button>
+      <div style="height:20px"></div>
+      <button class="parte" data-i="2"><span class="s">{ "nome": "Camiseta", "preco": 49.9 }</span></button>
+    </div>
+    <div class="info en" style="--d:300"><h3 id="aT">Clique na carta</h3><p id="aP">Cada pedaço da requisição tem um papel. Toque em cada parte!</p></div>
+    <div class="dica3" id="aC">0/3 partes descobertas</div>
+  </section>
+
+  <section class="slide" id="metodos" data-nome="Métodos HTTP">
+    <header class="cab"><span class="cod">// 06 · métodos</span><h2 class="tit enx">Métodos = o verbo do pedido</h2></header>
+    <div class="grade3">
+      <div class="card m-get pop" style="--d:100"><span class="tagm">GET</span><h3>👀 Buscar</h3><p>"Me mostra o cardápio." Só lê, não muda nada.</p></div>
+      <div class="card m-post pop" style="--d:200"><span class="tagm">POST</span><h3>➕ Criar</h3><p>"Quero fazer um pedido novo." Cadastra algo.</p></div>
+      <div class="card m-put pop" style="--d:300"><span class="tagm">PUT</span><h3>🔄 Substituir</h3><p>"Troca meu pedido inteiro por este."</p></div>
+      <div class="card m-patch pop" style="--d:400"><span class="tagm">PATCH</span><h3>✏️ Ajustar</h3><p>"Só muda o refrigerante pra suco."</p></div>
+      <div class="card m-delete pop" style="--d:500"><span class="tagm">DELETE</span><h3>🗑️ Apagar</h3><p>"Cancela meu pedido."</p></div>
+      <div class="card m-options pop" style="--d:600"><span class="tagm">OPTIONS</span><h3>❓ Perguntar</h3><p>"O que eu posso pedir aqui?"</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="jogo" data-nome="Jogo: qual método?">
+    <header class="cab"><span class="cod">// QUIZ 1 · jogo</span><h2 class="tit enx">Qual é o método?</h2></header>
+    <div class="cena en" style="--d:150"><span class="emo" id="jE">📸</span><p id="jP"></p></div>
+    <div class="botoes" data-sem-clique>
+      <button class="bm m-get">GET</button><button class="bm m-post">POST</button><button class="bm m-put">PUT</button><button class="bm m-patch">PATCH</button><button class="bm m-delete">DELETE</button>
+    </div>
+    <div class="fb" id="jF"></div>
+    <div class="placar" id="jS">rodada 1/6 · acertos 0</div>
+  </section>
+
+  <section class="slide" id="params" data-nome="Query x Body">
+    <header class="cab"><span class="cod">// 08 · parâmetros</span><h2 class="tit enx">Query × Body</h2></header>
+    <div class="url en" style="--d:150" id="pUrl">GET loja.com/produtos</div>
+    <div class="filtros" data-sem-clique><h3>🔎 Query params</h3>
+      <button class="tg" data-k="cor" data-v="azul">cor = azul</button><button class="tg" data-k="tamanho" data-v="M">tamanho = M</button><button class="tg" data-k="pagina" data-v="2">página = 2</button>
+      <p>Vão <b>na URL</b>, depois do <b>?</b>, separados por <b>&amp;</b>. Ótimos para filtrar uma busca (GET).</p></div>
+    <div class="corpo" data-s="1"><h3>📦 Body params</h3>
+<pre>POST loja.com/pedidos
+{
+  "produto": "Camiseta",
+  "quantidade": 2
+}</pre>
+      <p>Vão <b>dentro da carta</b>, escondidos da URL. Usados para enviar dados (POST, PUT, PATCH).</p></div>
+  </section>
+
+  <section class="slide liso" id="impacto" data-nome="Impacto" data-sem-hud>
+    <h1 class="mega"><span class="en">Toda vez que você</span><br><span class="en" style="--d:200">dá um like,</span><br><span class="en destaque" style="--d:400">sai um POST.</span></h1>
+    <p class="sub en" style="--d:700">E quando você rola o feed, é um GET atrás do outro. 📱</p>
+  </section>
+
+  <section class="slide" id="cabecalhos" data-nome="Cabeçalhos">
+    <header class="cab"><span class="cod">// 10 · cabeçalhos</span><h2 class="tit enx">Cabeçalhos = o envelope</h2></header>
+    <div class="lista2">
+      <div class="hd" data-s="1"><code>Host</code><span>Para qual site é a carta.</span></div>
+      <div class="hd" data-s="1"><code>Request Method</code><span>O verbo: GET, POST…</span></div>
+      <div class="hd" data-s="2"><code>Accept</code><span>"Aceito receber JSON."</span></div>
+      <div class="hd" data-s="2"><code>Accept-Language</code><span>"Prefiro em português (pt-BR)."</span></div>
+      <div class="hd" data-s="3"><code>User-Agent</code><span>Quem está mandando: Chrome, app, celular…</span></div>
+      <div class="hd" data-s="3"><code>Content-Type</code><span>O que tem dentro: ex. <b>application/json</b>.</span></div>
+      <div class="hd" data-s="4" style="grid-column:span 2"><code>Authorization: Bearer abc123</code><span>O <b>crachá</b>: prova que você tem permissão. Sem ele, o servidor pode responder 401.</span></div>
+    </div>
+    <figure class="foto zoom" style="margin:0;--d:200"><img src="img/envelope.png" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"></figure>
+    <div class="nota en" style="--d:400">O cabeçalho viaja <b>por fora</b>, o body vai <b>por dentro</b>. ✉️</div>
+  </section>
+
+  <section class="slide" id="media" data-nome="Media types">
+    <header class="cab"><span class="cod">// 11 · media types</span><h2 class="tit enx">Que tipo de conteúdo é?</h2></header>
+    <div class="grade4">
+      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="codigo"></div><h3>application</h3><p>Dados para programas.</p><code>application/json</code><code>application/pdf</code></div>
+      <div class="card canto pop" style="--d:250"><div class="icw" data-ic="livro"></div><h3>text</h3><p>Texto puro ou páginas.</p><code>text/html</code><code>text/plain</code></div>
+      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="olho"></div><h3>image</h3><p>Fotos e desenhos.</p><code>image/png</code><code>image/jpeg</code></div>
+      <div class="card canto pop" style="--d:550"><div class="icw" data-ic="foguete"></div><h3>video</h3><p>Vídeos.</p><code>video/mp4</code><code>video/webm</code></div>
+    </div>
+    <div class="vnd item" data-s="1"><div class="bola" style="background:#FFF1DC">🏷️</div><div><b>vnd = "vendor" (fabricante)</b><span>Tipos criados por empresas. Ex.: <code>application/vnd.ms-excel</code> é uma planilha do Excel.</span></div></div>
+  </section>
+
+  <section class="slide quizslide" id="quiz2" data-nome="Quiz 2">
+    <span class="qtag en">// QUIZ 2</span>
+    <div class="qpergunta en" style="--d:100">Em <span class="destaque">/produtos?cor=azul</span>,<br>o <span class="destaque">cor=azul</span> é um…</div>
+    <div class="quiz en" style="--d:250" data-certa="0" data-explica="#q2e">
+      <button class="op"><span class="l">A</span>Query parameter</button>
+      <button class="op"><span class="l">B</span>Body parameter</button>
+      <button class="op"><span class="l">C</span>Código de status</button>
+      <button class="op"><span class="l">D</span>Cabeçalho Host</button>
+    </div>
+    <div class="explica" id="q2e">Depois do <b>?</b> na URL = <b>query</b>. É um filtro da busca. 🔎</div>
+  </section>
+
+  <section class="slide" id="status" data-nome="Códigos de status">
+    <header class="cab"><span class="cod">// 13 · status</span><h2 class="tit enx">O carimbo da resposta</h2></header>
+    <div class="cols">
+      <div class="col" style="--c:#1BB7E6" data-s="1"><span class="emo">⏳</span><b>1XX</b><h3>Informação</h3><p>"Recebi, continua…"</p><p><b>100</b> Continue</p></div>
+      <div class="col" style="--c:#128A4A" data-s="2"><span class="emo">✅</span><b>2XX</b><h3>Sucesso</h3><p><b>200</b> OK</p><p><b>201</b> Criado</p><p><b>204</b> Feito, sem conteúdo</p></div>
+      <div class="col" style="--c:#C26A00" data-s="3"><span class="emo">↪️</span><b>3XX</b><h3>Redirecionamento</h3><p>"Mudou de endereço!"</p><p><b>301</b> Mudou pra sempre</p><p><b>304</b> Nada mudou</p></div>
+      <div class="col" style="--c:#D7141D" data-s="4"><span class="emo">🙋</span><b>4XX</b><h3>Erro do cliente</h3><p><b>400</b> Pedido errado</p><p><b>401</b> Sem crachá</p><p><b>403</b> Proibido</p><p><b>404</b> Não encontrado</p></div>
+      <div class="col" style="--c:#6B4FD8" data-s="5"><span class="emo">🔥</span><b>5XX</b><h3>Erro do servidor</h3><p><b>500</b> Deu ruim lá dentro</p><p><b>503</b> Fora do ar</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="roleta" data-nome="Roleta de status">
+    <header class="cab"><span class="cod">// 14 · jogo</span><h2 class="tit enx">Roleta do status</h2></header>
+    <div class="disco" id="rD"></div>
+    <div class="miolo" id="rM">?</div>
+    <div class="seta"></div>
+    <div class="res en" style="--d:200"><div class="cod2" id="rC">???</div><h3 id="rT">Gire a roleta!</h3><p id="rP">A turma tenta adivinhar o significado antes de revelar.</p></div>
+    <div class="acoes" data-sem-clique><button class="btn" id="bRol">🎰 Girar</button></div>
+  </section>
+
+  <section class="slide quizslide" id="quiz3" data-nome="Quiz 3">
+    <span class="qtag en">// QUIZ 3</span>
+    <div class="qpergunta en" style="--d:100">Você digitou o endereço errado.<br>Qual status volta?</div>
+    <div class="quiz en" style="--d:250" data-certa="2" data-explica="#q3e">
+      <button class="op"><span class="l">A</span>200 OK</button>
+      <button class="op"><span class="l">B</span>500 Erro interno</button>
+      <button class="op"><span class="l">C</span>404 Não encontrado</button>
+      <button class="op"><span class="l">D</span>201 Criado</button>
+    </div>
+    <img src="img/carimbos.png" alt="" class="pop" style="left:1010px;top:600px;width:494px;height:240px;object-fit:cover;border-radius:20px;--d:400" onerror="this.remove()">
+    <div class="explica" id="q3e" style="z-index:2">O erro foi de <b>quem pediu</b> (cliente) → família <b>4XX</b>. O famoso 404! 🕵️</div>
+  </section>
+
+  <section class="slide" id="simulador" data-nome="API ao vivo">
+    <header class="cab"><span class="cod">// 16 · ao vivo</span><h2 class="tit enx">Uma requisição de verdade!</h2></header>
+    <div class="barra" data-sem-clique>
+      <span class="tagm m-get" style="--c:#128A4A">GET</span>
+      <div class="campo">https://viacep.com.br/ws/<input id="sCep" value="01001000" maxlength="9">/json/</div>
+      <button class="btn" id="bSim">Enviar ▶</button>
+    </div>
+    <div class="resp en" id="sR" style="--d:200"><span class="h">// digite um CEP e clique em Enviar</span></div>
+    <div class="exemplos">teste: 01001000 (Praça da Sé) · 20040002 (Rio) · 00000000 (inexistente) · abc (inválido → 400)</div>
+  </section>
+
+  <section class="slide" id="pratica" data-nome="Mão na massa">
+    <header class="cab"><span class="cod">// 17 · mão na massa</span><h2 class="tit enx">Cliente de API do DEV CODE</h2></header>
+    <div class="passos">
+      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">1</div><div><b>Abra o Cliente de API</b><span>Ícone na barra lateral do DEV CODE (é tipo um Postman).</span></div></div>
+      <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">2</div><div><b>Escolha GET e cole a URL</b><span>Colar é liberado só aqui! Ex.: <code>https://viacep.com.br/ws/SEU-CEP/json/</code></span></div></div>
+      <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">3</div><div><b>Ctrl + Enter para enviar</b><span>Olhe o <b>status</b>, os <b>cabeçalhos</b> e o <b>corpo</b> da resposta.</span></div></div>
+      <div class="item" data-s="4"><div class="bola" style="background:#EEE">4</div><div><b>Desafio: force erros</b><span>Mude a URL e consiga um 404 e um 400. Anote no caderno!</span></div></div>
+      <div class="item" data-s="5"><div class="bola" style="background:#E3F5EA">5</div><div><b>Desafio bônus: POST</b><span>Envie um body JSON para <code>jsonplaceholder.typicode.com/posts</code> e receba 201.</span></div></div>
+    </div>
+    <figure class="foto zoom" style="margin:0;--d:200"><img src="img/api-teste.png" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"></figure>
+    <div class="apis">
+      <div><b>📮 ViaCEP</b>viacep.com.br/ws/01001000/json/</div>
+      <div><b>⚡ PokéAPI</b>pokeapi.co/api/v2/pokemon/pikachu</div>
+      <div><b>🇧🇷 BrasilAPI</b>brasilapi.com.br/api/feriados/v1/2026</div>
+    </div>
+  </section>
+
+  <section class="slide" id="final" data-nome="Quiz final">
+    <span class="qtag">// QUIZ FINAL · <span id="fN">1</span>/5</span>
+    <div class="barra-prog"><i id="fBar"></i></div>
+    <div class="qpergunta" id="fP"></div>
+    <div class="quiz" id="fQ" data-sem-clique></div>
+    <div class="rodape" data-sem-clique><div class="pts">Pontos: <b id="fPts">0</b></div><button class="btn sec" id="fProx" style="visibility:hidden">Próxima →</button></div>
+    <div class="resultado" id="fRes"><div class="mega destaque" id="fNota">5/5</div><p id="fMsg"></p><button class="btn" id="fDe" data-sem-clique>↺ Jogar de novo</button></div>
+  </section>
+
+  <section class="slide liso" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Você já fala</span><br><span class="en destaque" style="--d:200" data-digita="HTTP!" data-atraso="600"></span></h1>
+    <p class="sub en" style="--d:900">Próxima aula: uma <b>passada rápida</b> por Orientação a Objetos e o formato <b>JSON</b>. 🎂</p>
+  </section>
+
+</div>
+<script src="deck/deck.js?v=2"></script>
+<script src="deck/comum.js?v=1"></script>
+<script>
+  // ===== Anatomia =====
+  (() => {
+    const info = [
+      ["Linha inicial", "O <b>método</b> (GET), o <b>caminho</b> (/produtos) com um filtro, e a versão do HTTP."],
+      ["Cabeçalhos", "Informações do <b>envelope</b>: para quem é, o que eu aceito e o meu crachá."],
+      ["Body (corpo)", "O <b>conteúdo</b> da carta. Os dados que eu envio, geralmente em JSON."]
+    ];
+    const vistos = new Set();
+    document.querySelectorAll("#anatomia .parte").forEach(p => p.onclick = e => {
+      e.stopPropagation(); const i = +p.dataset.i;
+      document.querySelectorAll("#anatomia .parte").forEach(x => x.classList.remove("on")); p.classList.add("on");
+      $("aT").textContent = info[i][0]; $("aP").innerHTML = info[i][1];
+      $("aT").parentElement.animate([{ transform: "scale(.96)", opacity: .4 }, { transform: "none", opacity: 1 }], { duration: 400, easing: "cubic-bezier(.3,1.4,.5,1)" });
+      vistos.add(i); $("aC").textContent = vistos.size + "/3 partes descobertas";
+      if (vistos.size === 3) { $("aC").textContent = "🏆 3/3 — você leu uma requisição!"; confete(...centro($("aC"))); vistos.add(9); }
+    });
+    Deck.on("anatomia", { entra() { vistos.clear(); $("aC").textContent = "0/3 partes descobertas"; $("aT").textContent = "Clique na carta"; $("aP").textContent = "Cada pedaço da requisição tem um papel. Toque em cada parte!"; document.querySelectorAll("#anatomia .parte").forEach(x => x.classList.remove("on")); } });
+  })();
+
+  // ===== Jogo do método =====
+  (() => {
+    const R = [
+      ["📸", "Ver as fotos do perfil de um amigo", "GET", "Só olhar = <b>GET</b>."],
+      ["📝", "Criar uma conta nova no app", "POST", "Criar algo novo = <b>POST</b>."],
+      ["🗑️", "Apagar um comentário seu", "DELETE", "Apagar = <b>DELETE</b>."],
+      ["✏️", "Trocar só a sua foto de perfil", "PATCH", "Mudar só um pedaço = <b>PATCH</b>."],
+      ["🔄", "Reenviar o cadastro inteiro com todos os dados novos", "PUT", "Substituir tudo = <b>PUT</b>."],
+      ["🛒", "Buscar tênis tamanho 40 na loja", "GET", "Buscar com filtro = <b>GET</b> com query."]
+    ];
+    let i = 0, ac = 0, errou = false, trava = false;
+    const bts = document.querySelectorAll("#jogo .bm");
+    const mostra = () => {
+      trava = false; errou = false; bts.forEach(b => b.classList.remove("x"));
+      if (i >= R.length) { $("jE").textContent = "🏆"; $("jP").textContent = `Fim! Você acertou ${ac} de ${R.length} de primeira.`; $("jF").textContent = ""; confete(...centro($("jE"))); return; }
+      $("jE").textContent = R[i][0]; $("jP").textContent = R[i][1]; $("jF").textContent = "";
+      $("jS").textContent = `rodada ${i + 1}/${R.length} · acertos ${ac}`;
+      $("jP").parentElement.animate([{ opacity: 0, transform: "translateX(40px)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: "cubic-bezier(.22,1,.36,1)" });
+    };
+    bts.forEach(b => b.onclick = e => {
+      e.stopPropagation(); if (trava || i >= R.length) return;
+      if (b.textContent === R[i][2]) {
+        trava = true; if (!errou) ac++; $("jF").innerHTML = "✅ " + R[i][3]; confete(...centro(b));
+        $("jS").textContent = `rodada ${i + 1}/${R.length} · acertos ${ac}`; i++; setTimeout(mostra, 1500);
+      } else { errou = true; b.classList.add("x"); $("jF").innerHTML = "❌ Quase! Pense: estou <b>vendo</b>, <b>criando</b>, <b>mudando</b> ou <b>apagando</b>?"; }
+    });
+    Deck.on("jogo", { entra() { i = 0; ac = 0; mostra(); } });
+  })();
+
+  // ===== Query params =====
+  (() => {
+    const atualiza = () => {
+      const on = [...document.querySelectorAll("#params .tg.on")].map(t => `${t.dataset.k}=${t.dataset.v}`);
+      $("pUrl").innerHTML = "GET loja.com/produtos" + (on.length ? `<span class="q">?${on.join("&amp;")}</span>` : "");
+      $("pUrl").animate([{ transform: "scale(1.02)" }, { transform: "none" }], { duration: 300 });
+    };
+    document.querySelectorAll("#params .tg").forEach(t => t.onclick = e => { e.stopPropagation(); t.classList.toggle("on"); atualiza(); });
+    Deck.on("params", { entra() { document.querySelectorAll("#params .tg").forEach(t => t.classList.remove("on")); atualiza(); } });
+  })();
+
+  // ===== Roleta =====
+  (() => {
+    const S = [
+      [200, "OK", "Deu tudo certo! O pedido chegou e a resposta veio. ✅", 0.3],
+      [201, "Created (Criado)", "Seu cadastro/pedido novo foi criado. Típico depois de um POST. 🎉", 0.3],
+      [204, "No Content", "Feito, mas não tenho nada pra te mostrar. Comum depois de um DELETE. 🫡", 0.3],
+      [301, "Moved Permanently", "Esse endereço mudou de vez. O navegador vai pro novo sozinho. 🏠➡️", 0.5],
+      [304, "Not Modified", "Nada mudou desde a última vez — use a cópia que você já tem. ♻️", 0.5],
+      [400, "Bad Request", "Seu pedido veio mal escrito. Ex.: um CEP com letras. 📝❌", 0.7],
+      [401, "Unauthorized", "Cadê o crachá? Você precisa fazer login. 🪪", 0.7],
+      [403, "Forbidden", "Te reconheci, mas você NÃO tem permissão pra isso. 🚫", 0.7],
+      [404, "Not Found", "Não achei nada nesse endereço. O mais famoso da web! 🕵️", 0.7],
+      [418, "I'm a teapot", "Sou uma chaleira, não faço café! Uma piada oficial da internet de 1998. 🫖", 0.7],
+      [429, "Too Many Requests", "Calma! Você pediu vezes demais em pouco tempo. 🐢", 0.7],
+      [500, "Internal Server Error", "Deu ruim do lado do servidor (provavelmente um bug no back-end). 🔥", 0.9],
+      [503, "Service Unavailable", "Servidor fora do ar ou lotado. Tente mais tarde. 🚧", 0.9]
+    ];
+    let giro = 0, girando = false;
+    $("bRol").onclick = e => {
+      e.stopPropagation(); if (girando) return; girando = true;
+      const [c, t, p, pos] = S[Math.floor(Math.random() * S.length)];
+      giro += 1440 + (360 - pos * 360) - (giro % 360);
+      $("rD").style.transform = `rotate(${giro}deg)`; $("rM").textContent = "…"; $("rC").textContent = "???"; $("rT").textContent = "girando…"; $("rP").textContent = "";
+      setTimeout(() => {
+        $("rM").textContent = String(c)[0] + "XX"; $("rC").textContent = c; $("rT").textContent = t; $("rP").textContent = p;
+        $("rC").animate([{ transform: "scale(.5)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 500, easing: "cubic-bezier(.3,1.4,.5,1)" });
+        if (c < 300) confete(...centro($("rC"))); girando = false;
+      }, 2500);
+    };
+  })();
+
+  // ===== Simulador ao vivo (ViaCEP) =====
+  (() => {
+    const fmt = o => esc(JSON.stringify(o, null, 2));
+    $("sCep").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") $("bSim").click(); });
+    $("bSim").onclick = async e => {
+      e.stopPropagation();
+      const cep = $("sCep").value.trim(), url = `https://viacep.com.br/ws/${encodeURIComponent(cep)}/json/`;
+      $("sR").innerHTML = `<span class="h">&gt; GET ${esc(url)}\n&gt; Accept: application/json\n\nenviando…</span>`;
+      const t0 = performance.now();
+      try {
+        const r = await fetch(url, { headers: { Accept: "application/json" } });
+        const ms = Math.round(performance.now() - t0), ct = r.headers.get("content-type") || "";
+        let corpo; try { corpo = await r.json(); } catch { corpo = "(resposta não é JSON)"; }
+        const ok = r.ok && !corpo.erro;
+        $("sR").innerHTML = `<span class="${r.ok ? "st" : "er"}">HTTP ${r.status} ${r.ok ? "OK" : "Bad Request"}</span>  <span class="h">· ${ms} ms · Content-Type: ${esc(ct)}</span>\n\n${fmt(corpo)}` +
+          (corpo.erro ? `\n\n<span class="er">// 200, mas com "erro": true → o CEP não existe</span>` : "");
+        if (ok) confete(...centro($("bSim")));
+      } catch {
+        $("sR").innerHTML = `<span class="er">Sem internet aqui 😅</span>\n<span class="h">Exemplo de resposta para 01001000:</span>\n\n<span class="st">HTTP 200 OK</span>\n${fmt({ cep: "01001-000", logradouro: "Praça da Sé", bairro: "Sé", localidade: "São Paulo", uf: "SP" })}`;
+      }
+    };
+  })();
+
+  quizFinal([
+    ["Qual método usamos para BUSCAR dados?", ["POST", "GET", "DELETE", "PATCH"], 1],
+    ["Um 500 significa erro de quem?", ["Do cliente", "Do servidor", "Do navegador", "Do teclado"], 1],
+    ["Qual cabeçalho leva o 'crachá' de permissão?", ["Host", "Accept-Language", "Authorization", "User-Agent"], 2],
+    ["Onde vão os query params?", ["Na URL, depois do ?", "Escondidos no body", "No status", "No Content-Type"], 0],
+    ["Criei um cadastro com sucesso. Status mais provável?", ["404", "201", "503", "301"], 1]
+  ], "Perfeito! Você é fluente em HTTP 🏆");
+</script>
+</body>
+</html>
