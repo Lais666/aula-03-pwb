@@ -102,6 +102,66 @@
   #pratica .apis div { box-sizing:border-box; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; background:var(--branco); border-radius:14px; padding:12px 16px; font:600 18px/1.3 var(--mono); box-shadow:var(--sombra) }
   #pratica .apis b { font:800 20px var(--txt); display:block }
 </style>
+<!-- VIVO:css -->
+<style>
+.vv-b2 { background:var(--tinta) !important; box-shadow:none !important }
+.vv-btn { all:unset; cursor:pointer; padding:10px 18px; border-radius:12px; background:var(--branco); color:var(--tinta); font:800 20px var(--txt); box-shadow:var(--sombra); border:3px solid transparent; transition:.2s }
+.vv-btn.on { border-color:var(--acento); color:var(--acento) }
+.vv-btn:disabled { opacity:.4; cursor:default }
+/* viagem do clique */
+.vg-est { position:absolute; left:96px; top:270px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:24px }
+.vg-e { background:var(--branco); border-radius:20px; box-shadow:var(--sombra); padding:18px; text-align:center; border:4px solid transparent; transition:.35s; position:relative }
+.vg-e .em { font-size:54px; display:block }
+.vg-e b { font:800 24px var(--txt); display:block } .vg-e span { font:600 17px var(--txt); color:var(--tinta2) }
+.vg-e.on { border-color:var(--acento); transform:translateY(-6px) }
+.vg-trilho { position:absolute; left:96px; top:470px; width:1408px; height:56px }
+.vg-trilho:before { content:""; position:absolute; left:0; right:0; top:26px; border-top:4px dashed var(--linha) }
+.vg-pac { position:absolute; top:0; left:0; transform:translateX(-50%); background:var(--tinta); color:#fff; font:800 18px var(--mono); padding:12px 16px; border-radius:14px; white-space:nowrap; transition:left .7s var(--ease), background .3s }
+.vg-pac.volta { background:#0A8A94 }
+.vg-pac.erro { background:#D7141D }
+.vg-exp { position:absolute; left:96px; top:555px; width:1408px; height:170px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:20px; padding:20px 28px; font:500 27px/1.4 var(--txt) }
+.vg-exp b { color:#FFC978 } .vg-exp small { display:block; font:700 17px var(--mono); color:#9aa; margin-bottom:6px; text-transform:uppercase; letter-spacing:.08em }
+.vg-nav { position:absolute; left:96px; top:752px; display:flex; gap:14px; align-items:center }
+.vg-nav .btn { padding:14px 24px; font-size:22px }
+.vg-cen { position:absolute; right:96px; top:752px; display:flex; gap:10px; align-items:center; font:700 18px var(--mono); color:var(--tinta2) }
+/* quem faz o quê */
+.qf-item { position:absolute; left:96px; top:280px; width:1408px; height:150px; box-sizing:border-box; background:var(--branco); border-radius:22px; box-shadow:var(--sombra); display:flex; align-items:center; gap:28px; padding:0 36px }
+.qf-item .em { font-size:72px } .qf-item b { font:800 40px/1.15 var(--txt) }
+.qf-item small { margin-left:auto; font:700 20px var(--mono); color:var(--tinta2) }
+.qf-cx { position:absolute; left:96px; top:460px; width:1408px; display:grid; grid-template-columns:repeat(3,1fr); gap:24px }
+.qf-cx button { all:unset; cursor:pointer; background:var(--branco); border-radius:20px; box-shadow:var(--sombra); padding:18px; text-align:center; border:4px solid transparent; transition:.2s }
+.qf-cx button .em { font-size:46px; display:block } .qf-cx button b { font:800 26px var(--txt) }
+.qf-cx button.ok { border-color:#128A4A; background:#E4F6EA } .qf-cx button.x { border-color:#D7141D; background:#FDE4E5; animation:vvtreme .4s }
+@keyframes vvtreme { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+.qf-exp { position:absolute; left:96px; top:640px; width:1408px; min-height:96px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:20px; padding:18px 26px; font:500 25px/1.4 var(--txt) }
+.qf-exp b { color:#FFC978 }
+.qf-nav { position:absolute; left:96px; top:770px; display:flex; gap:16px; align-items:center; font:700 22px var(--mono); color:var(--tinta2) }
+.qf-nav .btn { padding:12px 22px; font-size:22px }
+/* monte a requisição */
+.mr-ctl { position:absolute; left:96px; top:250px; width:1408px; display:flex; flex-direction:column; gap:10px }
+.mr-lin { display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+.mr-lin > small { width:110px; font:800 17px var(--mono); color:var(--tinta2); text-transform:uppercase }
+.mr-lin .vv-btn { font-family:var(--mono); font-size:19px; padding:8px 14px }
+.mr-lin .btn { padding:12px 26px; font-size:22px; margin-left:auto }
+.mr-pn { position:absolute; top:430px; width:690px; height:400px; box-sizing:border-box; background:#1E1F22; color:#E8E8E8; border-radius:18px; padding:14px 20px; overflow:hidden; display:flex; flex-direction:column }
+.mr-pn h4 { margin:0 0 8px; font:800 15px var(--mono); color:#9aa; text-transform:uppercase; letter-spacing:.08em }
+.mr-pn pre { margin:0; font:600 16px/1.4 var(--mono); white-space:pre-wrap; flex:1; overflow:auto; min-height:0 }
+.mr-pn .m { color:#FFC978 } .mr-pn .h { color:#8FD3FF } .mr-pn .g { color:#7EE2A0 } .mr-pn .r { color:#FF8A8F } .mr-pn .c { color:#888 }
+.mr-req { left:96px } .mr-res { left:814px }
+.mr-exp { flex:none; margin-top:10px; padding-top:10px; border-top:1px solid #333; font:500 19px/1.4 var(--txt); color:#fff } .mr-exp b { color:#FFC978 }
+/* detetive de status */
+.dt-cena { position:absolute; left:96px; top:265px; width:1408px; height:150px; box-sizing:border-box; background:var(--branco); border-radius:22px; box-shadow:var(--sombra); padding:22px 32px; display:flex; gap:26px; align-items:center }
+.dt-cena .em { font-size:68px } .dt-cena p { margin:0; font:600 30px/1.3 var(--txt) } .dt-cena p code { font:700 26px var(--mono); color:#C26A00 }
+.dt-op { position:absolute; left:96px; top:445px; width:1408px; display:grid; grid-template-columns:repeat(6,1fr); gap:14px }
+.dt-op button { all:unset; cursor:pointer; text-align:center; background:var(--branco); border-radius:18px; box-shadow:var(--sombra); padding:14px 6px; border:4px solid transparent; transition:.2s }
+.dt-op button b { font:400 46px var(--tit); display:block } .dt-op button span { font:700 16px var(--txt); color:var(--tinta2) }
+.dt-op button.ok { border-color:#128A4A; background:#E4F6EA } .dt-op button.x { border-color:#D7141D; background:#FDE4E5; animation:vvtreme .4s }
+.dt-exp { position:absolute; left:96px; top:600px; width:1408px; min-height:120px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:20px; padding:18px 26px; font:500 25px/1.4 var(--txt) }
+.dt-exp b { color:#FFC978 }
+.dt-nav { position:absolute; left:96px; top:770px; display:flex; gap:16px; align-items:center; font:700 22px var(--mono); color:var(--tinta2) }
+.dt-nav .btn { padding:12px 22px; font-size:22px }
+</style>
+<!-- /VIVO:css -->
 </head>
 <body data-titulo="Programação Web Back-end · Aula 03" data-tema="papel">
 <div id="stage">
@@ -196,6 +256,29 @@
       <p>Vão <b>dentro da carta</b>, escondidos da URL. Usados para enviar dados (POST, PUT, PATCH).</p></div>
   </section>
 
+<!-- VIVO:monta -->
+  <section class="slide" id="monta" data-nome="Monte a requisição">
+    <header class="cab"><span class="cod">// simulador · você é o cliente</span><h2 class="tit enx">Monte sua requisição</h2></header>
+    <div class="mr-ctl en" style="--d:150" data-sem-clique>
+      <div class="mr-lin"><small>Método</small><button class="vv-btn" data-m="GET">GET</button><button class="vv-btn" data-m="POST">POST</button><button class="vv-btn" data-m="PUT">PUT</button><button class="vv-btn" data-m="DELETE">DELETE</button></div>
+      <div class="mr-lin"><small>Rota</small><button class="vv-btn" data-u="/livro">/livro</button><button class="vv-btn" data-u="/livros">/livros</button><button class="vv-btn" data-u="/livros/2">/livros/2</button><button class="vv-btn" data-u="/livros/99">/livros/99</button></div>
+      <div class="mr-lin"><small>Corpo</small><button class="vv-btn" data-b="0">(vazio)</button><button class="vv-btn" data-b="1">{ JSON do livro }</button><button class="btn" id="mrEnv">🚀 Enviar</button><button class="btn vv-b2" id="mrZ">↺</button></div>
+    </div>
+    <div class="mr-pn mr-req"><h4>📨 requisição (o que vai)</h4><pre id="mrReq"></pre></div>
+    <div class="mr-pn mr-res"><h4>📦 resposta (o que volta)</h4><pre id="mrRes"></pre><div class="mr-exp" id="mrExp"></div></div>
+  </section>
+
+  <section class="slide quizslide" id="quizm3" data-nome="Pausa rápida">
+    <span class="qtag en">// PAUSA RÁPIDA</span>
+    <div class="qpergunta en" style="--d:100">Mandei um <span class="destaque">POST</span> sem corpo.<br>O que o servidor responde?</div>
+    <div class="quiz en" style="--d:250" data-certa="2" data-explica="#qm3e">
+      <button class="op"><span class="l">A</span>201 Created</button>
+      <button class="op"><span class="l">B</span>404 Not Found</button>
+      <button class="op"><span class="l">C</span>400 Bad Request</button>
+    </div>
+    <div class="explica" id="qm3e">A rota existe, mas o <b>pedido veio incompleto</b>: faltou o livro! Culpa do cliente → família <b>4xx</b>, código <b>400</b>.</div>
+  </section>
+<!-- /VIVO:monta -->
   <section class="slide liso" id="impacto" data-nome="Impacto" data-sem-hud>
     <h1 class="mega"><span class="en">Toda vez que você</span><br><span class="en" style="--d:200">dá um like,</span><br><span class="en destaque" style="--d:400">sai um POST.</span></h1>
     <p class="sub en" style="--d:700">E quando você rola o feed, é um GET atrás do outro. 📱</p>
@@ -259,6 +342,22 @@
     <div class="acoes" data-sem-clique><button class="btn" id="bRol">🎰 Girar</button></div>
   </section>
 
+<!-- VIVO:detetive -->
+  <section class="slide" id="detetive" data-nome="Detetive de status">
+    <header class="cab"><span class="cod">// jogo · situações reais</span><h2 class="tit enx">Detetive de status 🕵️</h2></header>
+    <div class="dt-cena en" style="--d:150"><span class="em" id="dtE"></span><p id="dtT"></p></div>
+    <div class="dt-op en" style="--d:250" data-sem-clique>
+      <button data-c="200"><b>200</b><span>OK</span></button>
+      <button data-c="201"><b>201</b><span>Created</span></button>
+      <button data-c="400"><b>400</b><span>Bad Request</span></button>
+      <button data-c="401"><b>401</b><span>Unauthorized</span></button>
+      <button data-c="404"><b>404</b><span>Not Found</span></button>
+      <button data-c="500"><b>500</b><span>Server Error</span></button>
+    </div>
+    <div class="dt-exp" id="dtX"></div>
+    <div class="dt-nav" data-sem-clique><button class="btn" id="dtP">próximo caso ▶</button><span id="dtPt"></span></div>
+  </section>
+<!-- /VIVO:detetive -->
   <section class="slide quizslide" id="quiz3" data-nome="Quiz 3">
     <span class="qtag en">// QUIZ 3</span>
     <div class="qpergunta en" style="--d:100">Você digitou o endereço errado.<br>Qual status volta?</div>
@@ -439,5 +538,99 @@
     ["Criei um cadastro com sucesso. Status mais provável?", ["404", "201", "503", "301"], 1]
   ], "Perfeito! Você é fluente em HTTP 🏆");
 </script>
+<!-- VIVO:js -->
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const conf = el => { if (typeof confete === "function") { const r = el.getBoundingClientRect(); confete(r.left + r.width/2, r.top + r.height/2); } };
+  const esc2 = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  /* ---- monte a requisição ---- */
+  const INI = () => [[1,"Jogador Número 1","Ernest Cline",2011],[2,"Divergente","Veronica Roth",2011],[3,"Aurora Rising","Amie Kaufman e Jay Kristoff",2019]];
+  let L = INI(), m = "GET", u = "/livro", b = 0;
+  const CORPO = '{\n  "titulo": "Duna",\n  "autor": "Frank Herbert",\n  "ano_publicacao": 1965\n}';
+  const TXT = { 200:"OK", 201:"CREATED", 400:"BAD REQUEST", 404:"NOT FOUND", 405:"METHOD NOT ALLOWED" };
+  function marca(){
+    document.querySelectorAll("#monta [data-m]").forEach(x => x.classList.toggle("on", x.dataset.m === m));
+    document.querySelectorAll("#monta [data-u]").forEach(x => x.classList.toggle("on", x.dataset.u === u));
+    document.querySelectorAll("#monta [data-b]").forEach(x => x.classList.toggle("on", +x.dataset.b === b));
+    let r = '<span class="m">' + m + '</span> ' + u + ' HTTP/1.1\n<span class="h">Host:</span> biblioteca.com\n';
+    if (b) r += '<span class="h">Content-Type:</span> application/json\n\n<span class="g">' + esc2(CORPO) + '</span>';
+    else r += '\n<span class="c">(sem corpo)</span>';
+    $("mrReq").innerHTML = r;
+    $("mrRes").innerHTML = '<span class="c">Aperte 🚀 Enviar para ver a resposta do servidor…</span>'; $("mrExp").innerHTML = "";
+  }
+  function servidor(){
+    const id = u.startsWith("/livros/") ? +u.split("/")[2] : null;
+    const achou = id && L.find(l => l[0] === id);
+    if (u === "/livro") return m === "GET" ? [200, '[\n' + L.map(l => '  {"id_livro": ' + l[0] + ', "titulo": "' + l[1] + '", "ano_publicacao": ' + l[3] + '}').join(',\n') + '\n]', "<b>GET</b> pede para <b>ler</b>. O servidor devolveu a lista com " + L.length + " livros. Status <b>200</b> = deu tudo certo."]
+      : [405, '{"error": "Método não permitido"}', "A rota <b>/livro</b> só aceita <b>GET</b>. Usar outro método na rota errada dá <b>405</b>."];
+    if (u === "/livros") {
+      if (m !== "POST") return [405, '{"error": "Método não permitido"}', "Em <b>/livros</b> (sem número) só dá para <b>cadastrar</b> com POST. " + m + " precisa saber <i>qual</i> livro → <b>405</b>."];
+      if (!b) return [400, '{"error": "Dados incompletos"}', "A rota está certa, mas você <b>não mandou o livro</b> no corpo. Pedido incompleto = culpa do cliente → <b>400</b>."];
+      if (L.find(l => l[1] === "Duna")) return [400, '{"error": "Livro já cadastrado"}', "O Duna <b>já existe</b>! O servidor recusou para não duplicar → <b>400</b>. (Aperte ↺ para recomeçar.)"];
+      L.push([L.length ? L[L.length-1][0] + 1 : 1, "Duna", "Frank Herbert", 1965]);
+      return [201, '{\n  "message": "Livro cadastrado com sucesso!"\n}', "<b>POST</b> = criar. O livro novo foi guardado no banco. Status <b>201 Created</b> = algo foi <b>criado</b>. Faça um GET /livro para conferir!"];
+    }
+    if (m === "GET") return [405, '{"error": "Método não permitido"}', "Nesta API, a leitura é só em <b>GET /livro</b>. Aqui deu <b>405</b>."];
+    if (m === "POST") return [405, '{"error": "Método não permitido"}', "Para criar não se escolhe o número: use <b>POST /livros</b>. Aqui deu <b>405</b>."];
+    if (!achou) return [404, '{"error": "Livro não encontrado"}', "O livro <b>" + id + "</b> não existe no banco. O servidor procurou e não achou → <b>404 Not Found</b>."];
+    if (m === "PUT") {
+      if (!b) return [400, '{"error": "Dados incompletos"}', "<b>PUT</b> = corrigir, mas você não mandou os dados novos no corpo → <b>400</b>."];
+      achou[1] = "Duna"; achou[2] = "Frank Herbert"; achou[3] = 1965;
+      return [200, '{\n  "message": "Livro atualizado com sucesso!"\n}', "<b>PUT</b> = corrigir. O livro " + id + " foi <b>trocado</b> pelos dados do corpo. Status <b>200</b>. Faça um GET /livro para ver!"];
+    }
+    L = L.filter(l => l !== achou);
+    return [200, '{\n  "message": "Livro excluído com sucesso!"\n}', "<b>DELETE</b> = apagar. O livro " + id + " saiu do banco. Mande de novo e veja: agora dá <b>404</b>!"];
+  }
+  function envia(){
+    const [st, corpo, ex] = servidor();
+    const cor = st < 300 ? "g" : "r";
+    $("mrRes").innerHTML = 'HTTP/1.1 <span class="' + cor + '">' + st + ' ' + TXT[st] + '</span>\n<span class="h">Content-Type:</span> application/json\n\n<span class="' + (st < 300 ? "g" : "r") + '">' + esc2(corpo) + '</span>';
+    $("mrExp").innerHTML = (st < 300 ? "✅ " : "⚠️ ") + ex;
+    if (st < 300) conf($("mrEnv"));
+  }
+  document.querySelectorAll("#monta [data-m]").forEach(x => x.onclick = e => { e.stopPropagation(); m = x.dataset.m; marca(); });
+  document.querySelectorAll("#monta [data-u]").forEach(x => x.onclick = e => { e.stopPropagation(); u = x.dataset.u; marca(); });
+  document.querySelectorAll("#monta [data-b]").forEach(x => x.onclick = e => { e.stopPropagation(); b = +x.dataset.b; marca(); });
+  $("mrEnv").onclick = e => { e.stopPropagation(); envia(); };
+  $("mrZ").onclick = e => { e.stopPropagation(); L = INI(); m = "GET"; u = "/livro"; b = 0; marca(); };
+  Deck.on("monta", { entra(){ L = INI(); m = "GET"; u = "/livro"; b = 0; marca(); } });
+
+  /* ---- detetive de status ---- */
+  const C = [
+    ["📖", "Você pediu a lista de livros e ela veio certinha.", 200, "Tudo certo com o pedido e com a resposta: <b>200 OK</b>."],
+    ["➕", "Você cadastrou o livro <code>Duna</code> e ele foi salvo.", 201, "Algo <b>novo foi criado</b> no servidor: <b>201 Created</b>."],
+    ["🔎", "Você pediu o livro <code>/livros/500</code>, mas a biblioteca só tem 3.", 404, "O servidor procurou e <b>não achou</b>: <b>404 Not Found</b>."],
+    ["📝", "Você mandou um cadastro sem o título do livro.", 400, "O pedido veio <b>incompleto/errado</b> — culpa do cliente: <b>400 Bad Request</b>."],
+    ["🔒", "Você tentou cadastrar um livro sem fazer login.", 401, "Você <b>não se identificou</b>: <b>401 Unauthorized</b>. (Vamos ver isso nas aulas de JWT!)"],
+    ["💥", "O banco de dados caiu bem na hora do seu pedido.", 500, "Seu pedido estava certo; quem quebrou foi o <b>servidor</b>: <b>500</b>. Família 5xx = culpa do servidor."]
+  ];
+  let di = 0, dp = 0, dr = false, erro1 = false;
+  function dmostra(){
+    const c = C[di]; dr = false; erro1 = false;
+    $("dtE").textContent = c[0]; $("dtT").innerHTML = c[1];
+    $("dtX").innerHTML = "Caso " + (di+1) + " de " + C.length + ". Qual código o servidor devolve? 🤔 Dica: <b>2xx</b> deu certo · <b>4xx</b> erro do cliente · <b>5xx</b> erro do servidor.";
+    document.querySelectorAll("#detetive .dt-op button").forEach(b => b.classList.remove("ok", "x"));
+    $("dtPt").textContent = "pontos: " + dp; $("dtP").style.visibility = "hidden";
+  }
+  document.querySelectorAll("#detetive .dt-op button").forEach(b => b.onclick = e => {
+    e.stopPropagation(); if (dr) return;
+    const c = C[di];
+    if (+b.dataset.c === c[2]) {
+      b.classList.add("ok"); dr = true; if (!erro1) dp++; conf(b);
+      $("dtX").innerHTML = "✅ " + c[3]; $("dtPt").textContent = "pontos: " + dp; $("dtP").style.visibility = "visible";
+      if (di === C.length - 1) { $("dtP").textContent = "↺ jogar de novo"; $("dtX").innerHTML += " <b>Fim! " + dp + "/" + C.length + " de primeira.</b>"; }
+    } else {
+      b.classList.add("x"); erro1 = true;
+      const fam = Math.floor(c[2] / 100);
+      $("dtX").innerHTML = "🤔 Não é esse. A culpa é de quem? " + (fam === 2 ? "Aqui <b>deu certo</b>…" : fam === 4 ? "O problema está no <b>pedido do cliente</b>…" : "O problema está no <b>servidor</b>…");
+      setTimeout(() => b.classList.remove("x"), 500);
+    }
+  });
+  $("dtP").onclick = e => { e.stopPropagation(); if (di === C.length - 1) { di = 0; dp = 0; $("dtP").textContent = "próximo caso ▶"; } else di++; dmostra(); };
+  Deck.on("detetive", { entra(){ di = 0; dp = 0; $("dtP").textContent = "próximo caso ▶"; dmostra(); } });
+})();
+</script>
+<!-- /VIVO:js -->
 </body>
 </html>
