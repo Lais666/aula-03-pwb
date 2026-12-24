@@ -17,8 +17,7 @@
   dupla("revisao", "GET /", "Olá!");
 
   /* ===== roteiro: cartões-postais ===== */
-  cena("roteiro", async c => { const L = [["A carta HTTP", "Do que uma requisição é feita.", "✉️"], ["Métodos", "GET, POST, PUT, PATCH, DELETE.", "🗣️"], ["Status", "200, 404, 500… o carimbo.", "📮"], ["API real", "Testar no DEV CODE.", "🌐"]]; $("ptS").innerHTML = ""; await c.espera(450);
-    for (const [i, [t, d, e]] of L.entries()) { $("ptS").insertAdjacentHTML("beforeend", `<div class="post"><div class="ic">${e}</div><h3></h3><p>${d}</p></div>`); const p = $("ptS").lastChild; p.animate([{ transform: "translate(-900px,120px) rotate(-24deg)" }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.2,.9,.3,1)" }); await c.espera(380); await c.digita(um("h3", p), t, { simples: true, vel: 24 }); const k = carimba(p, i + 1); k.textContent = "Nº " + (i + 1); k.classList.remove("bom"); await c.espera(200); } });
+  Roteiro([["A carta HTTP", "Do que uma requisição é feita.", "cartahttp"], ["Métodos", "GET, POST, PUT, PATCH, DELETE.", "metodos"], ["Status", "200, 404, 500… o carimbo.", "status"], ["API real", "Testar no DEV CODE.", "apireal"]]);
 
   /* ===== HTTP ===== */
   passos("http", async (c, p) => { const r = c.nova(), b = (id, t) => { const e = $(id); e.classList.remove("ve"); if (t) { e.textContent = t; e.getBoundingClientRect(); e.classList.add("ve"); } }, A = um("#htA span"), B = um("#htB span");
